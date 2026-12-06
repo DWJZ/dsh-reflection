@@ -278,6 +278,15 @@ function sessionIdFor(cwd) {
 }
 
 /**
+ * The model-facing intro the harness gives a runtime-context snapshot.
+ *
+ * A Session's first snapshot introduces itself with this sentence and a colon;
+ * a replacement appends the supersession sentence after it. The shared intro is
+ * therefore the stable marker for "this message is the context snapshot".
+ */
+const SNAPSHOT_INTRO = 'The following information describes your current session'
+
+/**
  * How many runtime-context snapshots one recorded request carries.
  * @param log - the recorded request log.
  * @returns the number of snapshot messages in the last main-agent request.
@@ -285,7 +294,7 @@ function sessionIdFor(cwd) {
 function snapshotCount(log) {
   const last = mainRequests(log).at(-1)
   return (last?.messages ?? [])
-    .filter(message => JSON.stringify(message?.content ?? '').includes('Current runtime context. This snapshot supersedes earlier runtime-context snapshots.')).length
+    .filter(message => JSON.stringify(message?.content ?? '').includes(SNAPSHOT_INTRO)).length
 }
 
 /**
@@ -518,7 +527,6 @@ console.log('a consolidation adds no runtime-context snapshot')
 // rewrites the summary must not change what this conversation was sent.
 const FROZEN_PROJECT = projectDir('frozen-context-project')
 const FROZEN_FACT = '这个项目用 pnpm 管理依赖'
-const SNAPSHOT_PREFIX = 'Current runtime context. This snapshot supersedes earlier runtime-context snapshots.'
 const frozenRun = await runSession({
   project: FROZEN_PROJECT,
   task: '只回答 acknowledged',
@@ -541,7 +549,7 @@ check('every request carries the same summary text',
   frozenBlocks[0] !== '' && new Set(frozenBlocks).size === 1, JSON.stringify(frozenBlocks.map(block => block.slice(0, 60))))
 const frozenLast = frozenRequests.at(-1)
 const frozenSnapshots = (frozenLast?.messages ?? [])
-  .filter(message => JSON.stringify(message?.content ?? '').includes(SNAPSHOT_PREFIX))
+  .filter(message => JSON.stringify(message?.content ?? '').includes(SNAPSHOT_INTRO))
 check('the follow-up request carries one runtime-context snapshot',
   frozenSnapshots.length === 1, String(frozenSnapshots.length))
 const storedSummary = frozenProjectId === undefined
