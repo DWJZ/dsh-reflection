@@ -45,6 +45,7 @@ export const RELEVANT_EVENT_TYPES = Object.freeze(new Set([
  * from not knowing it at all.
  */
 export const SKIPPED_EVENT_TYPES = Object.freeze(new Set([
+  'action-cards/decision',
   'agent-preset/selected',
   'agent/inbox/spliced',
   'approval/asked',
@@ -89,6 +90,7 @@ export const SKIPPED_EVENT_TYPES = Object.freeze(new Set([
   'team/member',
   'team/message/delivered',
   'team/message/queued',
+  'team/mode',
   'team/task',
   'todo/write',
   'tool-workflow/agent-end',
@@ -101,6 +103,7 @@ export const SKIPPED_EVENT_TYPES = Object.freeze(new Set([
   'turn/start',
   'web/deepseek-search-llm-request',
   'working-directory/change',
+  'workspace-root/change',
   'workspace/changes',
 ]))
 

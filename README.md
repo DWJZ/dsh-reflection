@@ -28,12 +28,12 @@ dsh plugin --profile <name> add link:<path to this directory>
 ```
 
 Two harness packages are imported at runtime, both declared as peer dependencies so a profile
-resolves them to the copies the running harness loaded. `@deepseek-ai/dsh-session` writes each
-record through `appendPluginRecord`: the record envelope is the harness's to write, and a second
-copy of that module would refuse the Session it is handed. `@deepseek-ai/dsh-home-paths` resolves
-the harness home, so Memory cannot land somewhere the harness does not consider its own. Nothing
-else is imported: history this process did not observe is read through the optional `sessionQuery`
-service, taken with `ctx.get` rather than imported.
+resolves them to the copies the running harness loaded. `@deepseek-ai/dsh-session-store` writes
+each record through `appendPluginRecord`: the record envelope is the harness's to write, and a
+second copy of that module would refuse the Session it is handed. `@deepseek-ai/dsh-home-paths`
+resolves the harness home, so Memory cannot land somewhere the harness does not consider its
+own. Nothing else is imported: history this process did not observe is read through the optional
+`sessionQuery` service, taken with `ctx.get` rather than imported.
 
 ### Where Memory lives
 

@@ -21,7 +21,9 @@ const { userLayout, projectLayout, pluginConfigPath } = await import(pathToFileU
 const { readStore } = await import(pathToFileURL(join(PLUGIN, 'src/jsonstore.js')).href)
 const { writeSummaryDocument } = await import(pathToFileURL(join(PLUGIN, 'src/summary.js')).href)
 const { resolveConfig } = await import(pathToFileURL(join(PLUGIN, 'src/config.js')).href)
-const { Session, SessionId, SESSION_FORMAT_VERSION, pluginRecordOf } = await import('@deepseek-ai/dsh-session')
+const { pluginRecordOf } = await import('@deepseek-ai/dsh-session-store')
+const { SessionId } = await import('@deepseek-ai/dsh-session')
+const { detachedSession } = await import('./session-fixture.mjs')
 
 let failures = 0
 const check = (name, condition, detail = '') => {
@@ -212,7 +214,7 @@ console.log('writing rows into the Session log is off unless asked for')
   await runCommand(quietCtx, 'enable')
   // A real Session, so a record the plugin writes lands in the log it would land
   // in under the product writer.
-  const quietSession = Session.create(SessionId('session-quiet'))
+  const quietSession = detachedSession(SessionId('session-quiet'))
   const quietAgent = {
     session: quietSession,
     runMaintenance: task => task(new AbortController().signal),
@@ -236,13 +238,7 @@ console.log('the project attribution is recorded once per Session')
   // The attribution is resolved from the Session header's working directory, so
   // the fixture carries one.
   const attrId = SessionId('session-attributed')
-  const attrSession = Session.create(attrId, undefined, {
-    version: SESSION_FORMAT_VERSION,
-    id: attrId,
-    createdAt: Date.now(),
-    cwd: PROJECT_DIR,
-    isSeeded: false,
-  })
+  const attrSession = detachedSession(attrId, { cwd: PROJECT_DIR })
   const attrAgent = {
     session: attrSession,
     runMaintenance: task => task(new AbortController().signal),
@@ -437,7 +433,7 @@ console.log('an audit does not seed the next window')
   await runCommand(loopCtx, 'enable')
   // The log already holds one of this plugin's records, exactly as it does after
   // a run: a reader that knows the name retains and skips it.
-  const loopSession = Session.create(SessionId('session-audit-loop'))
+  const loopSession = detachedSession(SessionId('session-audit-loop'))
   const loopAgent = { session: loopSession, runMaintenance: task => task(new AbortController().signal) }
   loopCtx.emit('session/event', loopSession, {
     seq: 0,

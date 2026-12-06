@@ -17,7 +17,7 @@ import { digestLayout } from '../paths.js'
 import { renderPendingDocument, renderPendingMarkdown } from './pending.js'
 import type { PendingDigest } from './pending.js'
 import type { MemoryDeps } from '../types/deps.js'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
+import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
 import { DIGEST_EVENT_TYPE } from './types.js'
 
 /** What one apply produced. */

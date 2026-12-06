@@ -19,7 +19,9 @@ const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const plugin = await import(pathToFileURL(join(PLUGIN, 'src/index.js')).href)
 const { projectLayout, tombstoneLayout, userLayout } = await import(pathToFileURL(join(PLUGIN, 'src/paths.js')).href)
 const { readStore, withStore } = await import(pathToFileURL(join(PLUGIN, 'src/jsonstore.js')).href)
-const { Session, SessionId, SESSION_FORMAT_VERSION, pluginRecordOf } = await import('@deepseek-ai/dsh-session')
+const { pluginRecordOf } = await import('@deepseek-ai/dsh-session-store')
+const { SessionId } = await import('@deepseek-ai/dsh-session')
+const { detachedSession } = await import('./session-fixture.mjs')
 
 let failures = 0
 const check = (name, condition, detail = '') => {
@@ -54,14 +56,7 @@ const recordsOf = (session) => Array.from({ length: Number(session.seq) })
  * @returns the Session.
  */
 const sessionAt = (id, cwd) => {
-  const sessionId = SessionId(id)
-  return Session.create(sessionId, undefined, {
-    version: SESSION_FORMAT_VERSION,
-    id: sessionId,
-    createdAt: Date.now(),
-    cwd,
-    isSeeded: false,
-  })
+  return detachedSession(SessionId(id), { cwd })
 }
 
 /** One record the store holds. */

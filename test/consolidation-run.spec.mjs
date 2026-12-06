@@ -20,7 +20,9 @@ const { readStore } = await import(pathToFileURL(join(PLUGIN, 'src/jsonstore.js'
 const { consolidationLayout, projectLayout, tombstoneLayout, userLayout } = await import(pathToFileURL(join(PLUGIN, 'src/paths.js')).href)
 const { newProjectId } = await import(pathToFileURL(join(PLUGIN, 'src/schema.js')).href)
 const { addMemory } = await import(pathToFileURL(join(PLUGIN, 'src/actions.js')).href)
-const { Session, SessionId, pluginRecordOf } = await import('@deepseek-ai/dsh-session')
+const { pluginRecordOf } = await import('@deepseek-ai/dsh-session-store')
+const { SessionId } = await import('@deepseek-ai/dsh-session')
+const { detachedSession } = await import('./session-fixture.mjs')
 
 let failures = 0
 const check = (name, condition, detail = '') => {
@@ -71,7 +73,7 @@ function harness(options = {}) {
   // land is staged.
   const session = options.foreignSession === true
     ? { id: sessionId, header: { id: sessionId }, requestHeader: () => undefined }
-    : Session.create(SessionId(sessionId))
+    : detachedSession(SessionId(sessionId))
   // The fixture carries no request header, so the route this plugin reads is
   // stubbed on the instance.
   Object.defineProperty(session, 'requestHeader', {

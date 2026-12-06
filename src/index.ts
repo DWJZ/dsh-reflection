@@ -17,7 +17,7 @@
  * command stays registered in both states, because it is the only way back.
  *
  * The one harness package this plugin imports at runtime is
- * `@deepseek-ai/dsh-session`, for `appendPluginRecord`: the record envelope — the
+ * `@deepseek-ai/dsh-session-store`, for `appendPluginRecord`: the record envelope — the
  * `plugin:` name grammar, the `ignorable` marker, the JSON snapshot — is the
  * harness's to write, and a plugin cannot set that marker through
  * `Session.append()` itself.
@@ -44,7 +44,7 @@ import { createCollector } from './consolidation/collector.js'
 import { createHistoryReader } from './history.js'
 import { createConsolidation } from './consolidation/index.js'
 import { isAbsolute, relative } from 'node:path'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
+import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
 import type { Context } from '@deepseek-ai/cordis'
 import type { MemoryDeps } from './types/deps.js'
 import type { MemorySettings } from './types/config.js'

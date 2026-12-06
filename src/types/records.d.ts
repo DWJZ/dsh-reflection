@@ -37,7 +37,7 @@ declare module '@deepseek-ai/dsh-session/types' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session' {
+declare module '@deepseek-ai/dsh-session-store' {
   /**
    * Write one of this plugin's records.
    *

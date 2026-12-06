@@ -23,7 +23,7 @@ import type { PendingDigest } from './pending.js'
 import { defaultSince, readDigestState, writeDigestState } from './state.js'
 import type { MemoryDeps } from '../types/deps.js'
 import { failureMessage } from '../errors.js'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
+import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
 import { DIGEST_EVENT_TYPE } from './types.js'
 
 /** What one digest invocation produced. */
