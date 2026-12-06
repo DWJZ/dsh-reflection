@@ -1,5 +1,7 @@
 # Memory evaluation
 
+English | [中文](README.zh.md)
+
 Two layers, because the useful question has two halves: *does retrieval still
 find things* (cheap, deterministic) and *does the agent still answer from
 Memory* (real model, real tokens).

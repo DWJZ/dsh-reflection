@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write plugins/dsh-reflection/eval/README.md
+/memory-evaluation:
+  en: 206f21f02f931390
+  zh: de87d18c93a59cc3
+/memory-evaluation/l1-retrieval:
+  en: 9398043667a19e00
+  zh: f3b4e1a5f2171270
+/memory-evaluation/l1-5-digest-pipeline:
+  en: baa3ea0c6f853876
+  zh: db3fa2223690fd7f
+/memory-evaluation/l2-behavior:
+  en: 6b265c86bdbbdcb5
+  zh: 946c23e036358abe
+/memory-evaluation/l2-behavior/the-control-run:
+  en: fc1fc06426f1a38a
+  zh: 8ea23f9bab4833d4
+/memory-evaluation/baseline-and-regression:
+  en: 25c538a9f53bd8be
+  zh: 042074d9f0013e7f
+/memory-evaluation/adding-cases:
+  en: 964c6132e4dcd2cf
+  zh: e66cda5a3a761b49
+/memory-evaluation/rules:
+  en: 973913086671abe5
+  zh: d354b4a65fc969b7
+/memory-evaluation/known-limits-v1:
+  en: f5f689061ec62fd8
+  zh: f63088909624a8fa
