@@ -562,9 +562,10 @@ check('the rewritten summary never reached the conversation',
 console.log('Memory survives a compaction')
 // `/compact` reduces the stored history through the harness's own entry point. A later
 // run adopts that same Session, so its request is assembled from the reduced surface:
-// the bulky turn must be gone while Memory is still injected, because the index is a
-// runtime context rather than part of the history being reduced. The fact is written at
-// user scope so that no project resolution can decide whether it is listed.
+// the bulky turn is no longer its own history message (the checkpoint may quote recent
+// dialogue as text inside itself) while Memory is still injected, because the index is
+// a runtime context rather than part of the history being reduced. The fact is written
+// at user scope so that no project resolution can decide whether it is listed.
 const COMPACT_PROJECT = join(ROOT, 'compact-project')
 mkdirSync(join(COMPACT_PROJECT, '.git'), { recursive: true })
 const BULK = 'BULK-MARKER-'.repeat(2000)
@@ -587,8 +588,14 @@ const afterCompaction = await runSession({
   task: '再确认一次构建方式',
 })
 check('the adopting run succeeds', afterCompaction.code === 0, afterCompaction.stderr.slice(0, 300))
-const reducedRequest = JSON.stringify(mainRequests(afterCompaction.log).at(-1) ?? '')
-check('the bulky turn is gone from the reduced history', !reducedRequest.includes('BULK-MARKER-'))
+const afterCompactionRequest = mainRequests(afterCompaction.log).at(-1) ?? {}
+const reducedRequest = JSON.stringify(afterCompactionRequest)
+const bulkyStandalone = (afterCompactionRequest.messages ?? []).filter(message =>
+  JSON.stringify(message?.content ?? '').includes('BULK-MARKER-')
+  && !JSON.stringify(message?.content ?? '').includes('</compacted-summary>'))
+check('the bulky turn is no longer a standalone history message', bulkyStandalone.length === 0,
+  String(bulkyStandalone.length))
+check('the reduced history is a compaction checkpoint', reducedRequest.includes('</compacted-summary>'))
 check('the summary envelope is still assembled after the compaction',
   reducedRequest.includes('<memory-summary>'))
 check('the summary still reaches the reduced request',
