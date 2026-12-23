@@ -560,7 +560,9 @@ function cwdOf(agent: MemoryAgent) {
  * The workspace one working directory belongs to, when the runtime has one.
  *
  * The workspace registry is mounted by the Web bundle only, so its absence is
- * ordinary and the lookup stays optional.
+ * ordinary and the lookup stays optional. A workspace's root is the main
+ * directory of its default environment; the registry stores it separately from
+ * the workspace record.
  * @param ctx - Cordis context of this plugin's fiber.
  * @param cwd - the session working directory.
  * @returns the workspace root and id, or undefined.
@@ -568,6 +570,8 @@ function cwdOf(agent: MemoryAgent) {
 function workspaceOf(ctx: Context, cwd: string) {
   const workspaceRegistry = ctx.get('workspaceRegistry')
   if (workspaceRegistry === undefined || typeof workspaceRegistry.list !== 'function') return undefined
+  const environments = workspaceRegistry.environments
+  if (environments === undefined || typeof environments.mainDirectory !== 'function') return undefined
   let workspaces
   try {
     workspaces = workspaceRegistry.list()
@@ -577,8 +581,13 @@ function workspaceOf(ctx: Context, cwd: string) {
   if (!Array.isArray(workspaces)) return undefined
   let best
   for (const workspace of workspaces) {
-    const root = typeof workspace?.path === 'string' ? workspace.path : undefined
-    if (root === undefined || !contains(root, cwd)) continue
+    let root
+    try {
+      root = environments.mainDirectory(workspace?.defaultEnvironmentId)
+    } catch {
+      continue
+    }
+    if (typeof root !== 'string' || !contains(root, cwd)) continue
     if (best === undefined || root.length > best.root.length) best = { root, id: workspace.id }
   }
   return best
