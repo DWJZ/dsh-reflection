@@ -59,6 +59,7 @@ export const SKIPPED_EVENT_TYPES = Object.freeze(new Set([
   'compaction/start',
   'compaction/summary',
   'deliverables/presented',
+  'environment/change',
   'feedback/message-delete',
   'feedback/message-put',
   'feedback/record',
